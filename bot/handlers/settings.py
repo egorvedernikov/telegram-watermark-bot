@@ -5,8 +5,8 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import StatesGroup, State
 
-from bot.utils.storage import get_prefs, update_prefs, add_channel, list_channels
-from bot.utils.admin import is_admin, bot_is_admin
+from bot.storage import get_prefs, update_prefs, add_channel, list_channels
+from bot.utils.channel_permissions import check_admin_permissions
 from bot.keyboards.settings import get_settings_menu, channels_kb
 
 router = Router(name="settings")

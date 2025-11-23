@@ -3,7 +3,7 @@ from aiogram.types import CallbackQuery
 from aiogram.enums import ParseMode
 from aiogram.types import InputMediaPhoto, InputMediaVideo
 
-from bot.utils.is_admin import check_admin_permissions
+from bot.utils.channel_permissions import check_admin_permissions
 from bot.storage import (
     post_cache,
     user_channels,
