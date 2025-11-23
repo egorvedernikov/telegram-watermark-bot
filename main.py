@@ -7,7 +7,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.fsm.storage.memory import MemoryStorage
 
 from bot.config import TOKEN
-from bot.handlers import base, handle_photos, post_confirm
+from bot.handlers import base, handle_photos, post_confirm, settings
 
 # ⬇️ если хочешь проверить наличие шрифта для водяного знака
 from bot.utils.add_watermark import _load_font  # да, можно импортировать (это не "приватно" в Python)
@@ -61,6 +61,7 @@ async def main():
     dp = Dispatcher(storage=MemoryStorage())
 
     # Регистрируем роутеры
+    dp.include_router(settings.router)
     dp.include_router(base.router)
     dp.include_router(handle_photos.router)
     dp.include_router(post_confirm.router)
